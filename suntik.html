@@ -1,0 +1,708 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Suntik All Sosmed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Rubik+Spray+Paint&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style id="main-css">
+:root {
+  /* Layout: aurora field fixed behind one 960px column of liquid-glass cards. Admin is a full-screen glass panel over the same site. All text, prices and links come from the JSON config. */
+  --bg: #060912;
+  --fg: #eef4ff;
+  --muted: #9db0cf;
+  --a1: #36f2c4;
+  --a2: #7a6bff;
+  --a3: #ff6ad5;
+  --a4: #3aa8ff;
+  --ink: #04101a;
+  --glass-top: rgba(255, 255, 255, 0.13);
+  --glass-bot: rgba(255, 255, 255, 0.04);
+  --glass-line: rgba(255, 255, 255, 0.18);
+  --font-display: 'Unbounded', 'Trebuchet MS', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 40px; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
+
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; filter: blur(80px); opacity: 0.42; will-change: transform; animation: drift 22s ease-in-out infinite alternate; }
+.b1 { top: -22vmax; left: -18vmax; background: var(--a1); }
+.b2 { top: 8vh; right: -24vmax; background: var(--a2); animation-duration: 27s; }
+.b3 { bottom: -28vmax; left: 6vw; background: var(--a3); opacity: 0.3; animation-duration: 31s; }
+.b4 { bottom: -14vmax; right: -12vmax; background: var(--a4); animation-duration: 25s; }
+.curtain { position: absolute; left: -10%; right: -10%; top: 6%; height: 38vh; background: linear-gradient(90deg, transparent, var(--a1), var(--a4), var(--a2), var(--a3), transparent); filter: blur(46px); opacity: 0.3; transform: skewY(-8deg); animation: sway 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(9vw, 7vh, 0) scale(1.16) rotate(24deg); } }
+@keyframes sway { to { transform: skewY(6deg) translateY(10vh); opacity: 0.18; } }
+
+.glass {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(145deg, var(--glass-top), var(--glass-bot));
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid var(--glass-line); border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 40px rgba(255, 255, 255, 0.03), 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 55% at 15% -12%, rgba(255, 255, 255, 0.24), transparent 55%); }
+
+.page { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+section { scroll-margin-top: 92px; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-top: 10px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 12px; border-radius: 999px; }
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.mark { width: 34px; height: 34px; border-radius: 50%; flex: none; background: radial-gradient(circle at 30% 25%, #fff 0 6%, transparent 7%), conic-gradient(from 200deg, var(--a1), var(--a4), var(--a2), var(--a3), var(--a1)); box-shadow: 0 0 18px rgba(54, 242, 196, 0.5), inset 0 -4px 8px rgba(0, 0, 0, 0.25); }
+.brand b { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 900; letter-spacing: 0.06em; line-height: 1.1; }
+.brand small { display: block; font-size: 10px; letter-spacing: 0.22em; color: var(--muted); font-weight: 600; }
+nav { display: flex; gap: 4px; }
+.navbtn { background: transparent; border: 0; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.navbtn:hover { background: rgba(255, 255, 255, 0.1); color: var(--fg); }
+
+.hero { padding: 34px 22px 24px; margin-top: 18px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.26em; font-weight: 700; color: var(--a1); text-transform: uppercase; }
+h1 { font-family: var(--font-display); font-weight: 900; text-wrap: balance; font-size: clamp(1.9rem, 8vw, 4.2rem); line-height: 1.04; margin: 12px 0 14px; letter-spacing: -0.01em; }
+h1 span { display: block; background: linear-gradient(100deg, var(--a1), var(--a4) 45%, var(--a3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { max-width: 52ch; color: var(--muted); margin: 0 0 20px; font-size: 16px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: linear-gradient(120deg, var(--a1), var(--a4) 60%, var(--a2)); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(54, 242, 196, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+.btn.ghost { background: rgba(255, 255, 255, 0.08); border-color: var(--glass-line); color: var(--fg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.btn.block { width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip { padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--glass-line); }
+.chip i { font-style: normal; color: var(--a1); }
+
+.graf-wrap { margin: 16px 0 2px; padding-bottom: 6px; }
+.graf { position: relative; display: inline-block; isolation: isolate; font-family: 'Rubik Spray Paint', 'Permanent Marker', Impact, sans-serif; font-size: clamp(3.4rem, 17vw, 4.8rem); line-height: 1; letter-spacing: 0.03em; padding: 0 0.1em 0.32em 0.02em; transform: rotate(-6deg); transform-origin: left center; filter: drop-shadow(0 0 14px rgba(255, 106, 213, 0.55)) drop-shadow(0 0 30px rgba(54, 242, 196, 0.25)); }
+.graf .t { background: linear-gradient(95deg, var(--a3), var(--a2) 48%, var(--a1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.graf::before { content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; transform: translate(4px, 5px); color: transparent; -webkit-text-stroke: 7px rgba(4, 8, 22, 0.9); }
+.drip { position: absolute; top: 78%; width: 0.085em; min-width: 5px; border-radius: 0 0 99px 99px; transform-origin: top; animation: drip 3.4s ease-in-out infinite alternate; }
+.drip:nth-of-type(2) { animation-duration: 4.1s; animation-delay: -1s; }
+.drip:nth-of-type(3) { animation-duration: 2.9s; animation-delay: -2s; }
+.drip:nth-of-type(4) { animation-duration: 3.8s; animation-delay: -0.5s; }
+@keyframes drip { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
+.sig { font-family: 'Rubik Spray Paint', 'Permanent Marker', Impact, sans-serif; font-size: 16px; letter-spacing: 0.04em; color: var(--a3); text-shadow: 0 0 12px rgba(255, 106, 213, 0.6); }
+
+h2.sh { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; margin: 38px 4px 14px; color: var(--muted); }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin: 0; letter-spacing: 0.02em; }
+
+.menu { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.card { padding: 20px 16px 16px; min-width: 0; }
+.card header { display: flex; align-items: center; gap: 10px; padding: 0 6px 12px; }
+.card.wide { grid-column: 1 / -1; }
+.card.wide .other { max-width: 440px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 14px currentColor; background: currentColor; }
+.card .sub { padding: 0 6px 12px; margin: 0; font-size: 12.5px; color: var(--muted); }
+.rows { display: grid; gap: 7px; }
+.row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; width: 100%; padding: 11px 12px 11px 14px; border-radius: 16px; text-align: left; text-decoration: none; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.row:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); transform: translateX(2px); }
+.row .q { font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.row .pr { font-family: var(--font-display); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--a1); }
+.row .go { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.more { margin: 0; padding: 10px 6px 0; font-size: 12px; color: var(--muted); }
+.other { display: grid; gap: 14px; padding: 0 6px; }
+.other p { margin: 0; color: var(--muted); font-size: 14px; }
+.numtag { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; user-select: all; -webkit-user-select: all; }
+.copy { padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-line); justify-self: start; }
+.copy:hover { background: rgba(255, 255, 255, 0.18); }
+
+.order { padding: 18px; display: grid; gap: 4px; }
+.label { font-size: 11px; letter-spacing: 0.2em; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; padding: 5px; border-radius: 18px; background: rgba(0, 0, 0, 0.25); margin-bottom: 18px; }
+.seg button { border: 0; background: transparent; padding: 11px 8px; border-radius: 14px; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--muted); transition: background 0.2s, color 0.2s; }
+.seg button[aria-pressed="true"] { background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.1)); color: var(--fg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 18px -8px rgba(54, 242, 196, 0.6); }
+.pkgs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+a.pkg { display: block; text-decoration: none; color: inherit; }
+.pkg span { display: grid; gap: 2px; padding: 12px 10px; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+.pkg b { font-variant-numeric: tabular-nums; font-size: 14px; overflow-wrap: anywhere; }
+.pkg em { font-style: normal; font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--a1); }
+a.pkg:hover span { background: linear-gradient(145deg, rgba(54, 242, 196, 0.22), rgba(122, 107, 255, 0.2)); border-color: var(--a1); box-shadow: 0 0 20px -6px rgba(54, 242, 196, 0.6); transform: translateY(-2px); }
+.note { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+
+.join { padding: 24px 20px; display: grid; gap: 14px; }
+.join p { margin: 0; color: var(--muted); max-width: 56ch; }
+footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 34px; display: grid; gap: 6px; justify-items: center; }
+.admlink { background: transparent; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; padding: 6px 10px; }
+.admlink:hover { opacity: 1; }
+
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); z-index: 120; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 18px; border-radius: 999px; max-width: calc(100vw - 32px); text-align: center; background: rgba(20, 26, 44, 0.9); border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 13px; font-weight: 600; transition: opacity 0.25s, transform 0.25s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* loader */
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; --p: 0; background: radial-gradient(60% 50% at 20% 15%, rgba(54, 242, 196, 0.22), transparent 70%), radial-gradient(60% 55% at 85% 85%, rgba(122, 107, 255, 0.28), transparent 70%), radial-gradient(45% 40% at 80% 10%, rgba(255, 106, 213, 0.16), transparent 70%), var(--bg); transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s; animation: loaderFallback 0.01s linear 9s forwards; }
+.loader.done { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
+@keyframes loaderFallback { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.lbox { display: grid; justify-items: center; gap: 22px; padding: 20px; text-align: center; }
+.orbwrap { position: relative; width: 150px; height: 150px; }
+.ring { position: absolute; inset: -12px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 25%, var(--a1), var(--a4), var(--a2), var(--a3), transparent 90%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: spin 2.6s linear infinite; }
+.orb { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #0a1020; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.12), 0 0 50px -6px rgba(58, 168, 255, 0.55); }
+.fillwrap { position: absolute; inset: 0; transform: translateY(calc(100% - var(--p) * 1%)); transition: transform 0.25s linear; }
+.fillbody { position: absolute; inset: 0; background: linear-gradient(180deg, var(--a4), var(--a2) 70%); }
+.wave { position: absolute; left: 0; top: -20px; width: 200%; height: 22px; animation: slide 2.4s linear infinite; }
+.wave.w2 { top: -26px; opacity: 0.55; animation-duration: 3.6s; animation-direction: reverse; }
+.gloss { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(70% 45% at 30% 12%, rgba(255, 255, 255, 0.4), transparent 60%); pointer-events: none; }
+.pct { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 34px; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+.pct small { font-size: 14px; margin-left: 2px; }
+.lbrand { font-family: var(--font-display); font-weight: 900; letter-spacing: 0.14em; font-size: clamp(14px, 4.4vw, 20px); }
+.lmsg { color: var(--muted); font-size: 13px; letter-spacing: 0.08em; min-height: 1.4em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* admin */
+.adm { position: fixed; inset: 0; z-index: 80; overflow-y: auto; -webkit-overflow-scrolling: touch; background: radial-gradient(70% 45% at 15% 0%, rgba(54, 242, 196, 0.18), transparent 70%), radial-gradient(60% 50% at 100% 100%, rgba(122, 107, 255, 0.25), transparent 70%), radial-gradient(40% 30% at 90% 5%, rgba(255, 106, 213, 0.14), transparent 70%), var(--bg); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 36px); }
+.adm-in { max-width: 760px; margin: 0 auto; }
+.adm-top { position: sticky; top: 0; z-index: 5; margin: 0 -16px 14px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px; background: rgba(6, 9, 18, 0.8); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: grid; gap: 10px; }
+.adm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.adm-title { font-family: var(--font-display); font-weight: 900; font-size: 15px; letter-spacing: 0.04em; margin-right: auto; }
+.dstat { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 999px; background: rgba(54, 242, 196, 0.15); color: var(--a1); border: 1px solid rgba(54, 242, 196, 0.35); }
+.dstat.dirty { background: rgba(255, 106, 213, 0.15); color: var(--a3); border-color: rgba(255, 106, 213, 0.4); }
+.abtn { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(255, 255, 255, 0.08); font-weight: 700; font-size: 13px; }
+.abtn:hover { background: rgba(255, 255, 255, 0.16); }
+.abtn.go { background: linear-gradient(120deg, var(--a1), var(--a4) 60%, var(--a2)); color: var(--ink); border-color: transparent; }
+.abtn[disabled] { opacity: 0.6; cursor: progress; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+details.sec { margin-bottom: 12px; border-radius: 22px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04)); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); overflow: hidden; }
+details.sec > summary { list-style: none; cursor: pointer; padding: 16px 18px; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; font-size: 20px; color: var(--a1); line-height: 1; }
+details.sec[open] > summary::after { content: "\2212"; }
+.sbody { padding: 2px 16px 16px; }
+.f { display: grid; gap: 6px; margin-bottom: 12px; }
+.f > span, .sw > span { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.03em; }
+.adm input:not([type=checkbox]):not([type=color]), .adm textarea { width: 100%; min-width: 0; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 11px 13px; color: var(--fg); font: inherit; font-size: 14px; }
+.adm textarea { resize: vertical; min-height: 70px; }
+.adm input:focus, .adm textarea:focus { outline: none; border-color: var(--a1); box-shadow: 0 0 0 3px rgba(54, 242, 196, 0.18); }
+.sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 4px 0; }
+.sw input { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 27px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); position: relative; cursor: pointer; transition: background 0.2s; border: 0; }
+.sw input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.sw input:checked { background: linear-gradient(120deg, var(--a1), var(--a4)); }
+.sw input:checked::after { transform: translateX(19px); }
+.colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.colors .f { margin: 0; }
+input[type=color] { width: 100%; height: 44px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; background: rgba(0, 0, 0, 0.3); padding: 4px; cursor: pointer; }
+.svc { border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.16); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
+.svc-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.svc-h b { font-family: var(--font-display); font-size: 13px; overflow-wrap: anywhere; margin-right: auto; }
+.mv { display: flex; gap: 4px; flex: none; }
+.ic { width: 34px; height: 36px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08); font-size: 14px; line-height: 1; padding: 0; }
+.ic:hover { background: rgba(255, 255, 255, 0.18); }
+.ic.del { color: var(--a3); }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto; gap: 5px; margin-bottom: 6px; align-items: center; }
+.it .ic { height: 41px; width: 32px; }
+.mini { padding: 9px 14px; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, 0.3); background: transparent; font-size: 12.5px; font-weight: 700; color: var(--a1); }
+.mini:hover { background: rgba(255, 255, 255, 0.08); }
+.cols { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chiprow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+.chiprow .ic { height: 41px; }
+
+.pinwrap { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 0; }
+.pincard { width: min(100%, 340px); padding: 26px 22px 22px; text-align: center; }
+.lock { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, rgba(54, 242, 196, 0.25), rgba(122, 107, 255, 0.25)); border: 1px solid var(--glass-line); }
+.pincard h2 { font-family: var(--font-display); font-size: 16px; margin: 0 0 4px; }
+.pincard p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+.dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 8px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); transition: background 0.15s, transform 0.15s; }
+.dots i.on { background: var(--a1); border-color: var(--a1); transform: scale(1.1); box-shadow: 0 0 12px var(--a1); }
+.dots.shake { animation: shake 0.4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.pinmsg { min-height: 20px; font-size: 12.5px; color: var(--a3); margin-bottom: 10px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.key { height: 56px; border-radius: 18px; border: 1px solid var(--glass-line); background: rgba(255, 255, 255, 0.08); font-family: var(--font-display); font-weight: 700; font-size: 19px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.key:active { background: rgba(255, 255, 255, 0.2); }
+.key.t { font-family: var(--font-body); font-size: 12px; font-weight: 700; color: var(--muted); }
+.pvbar { position: fixed; z-index: 90; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); max-width: 560px; margin: 0 auto; padding: 10px 12px 10px 18px; border-radius: 999px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pvbar span { font-size: 12.5px; font-weight: 600; margin-right: auto; }
+
+@media (max-width: 720px) { .hero { padding: 28px 18px 20px; } .order { padding: 14px; } }
+@media (max-width: 400px) { .navbtn { padding: 8px 9px; } }
+@media (prefers-reduced-motion: reduce) { .blob, .curtain, .ring, .wave, .drip { animation: none; } .btn, .row { transition: none; } }
+</style>
+<div id="app"></div>
+<script type="application/json" id="cfg">{"v": 1, "brand": {"n1": "SUNTIK", "n2": "ALL SOSMED"}, "hero": {"eyebrow": "Layanan suntik sosmed", "t1": "SUNTIK", "t2": "ALL SOSMED", "lead": "Pilih paket, kirim order lewat WhatsApp, bayar pakai QRIS. Harga di pesan otomatis sesuai paket yang kamu pilih.", "btnOrder": "Order sekarang", "btnJoin": "Join saluran", "graf": "RANZ", "chips": [{"a": "Saluran WA mulai ", "b": "3k"}, {"a": "IG Views mulai ", "b": "1k"}, {"a": "Buy APK ", "b": "10.000K"}, {"a": "Sosmed lain: ", "b": "chat admin"}]}, "admin": {"number": "083126512056"}, "menuTitle": "Menu & list harga", "services": [{"id": "wa", "name": "SALURAN WA", "sub": "Ketuk paket untuk langsung order.", "color": "#36f2c4", "show": true, "msg": "uyy ranz mau suntik {layanan} kuy\n{paket} {harga}\n*Qris", "note": "Harga naik Rp2.000 tiap kelipatan 1.000p.", "items": [{"l": "1.000p", "p": "3k"}, {"l": "2.000p", "p": "5k"}, {"l": "3.000p", "p": "7k"}, {"l": "4.000p", "p": "9k"}, {"l": "5.000p", "p": "11k"}, {"l": "6.000p", "p": "13k"}, {"l": "7.000p", "p": "15k"}, {"l": "8.000p", "p": "17k"}, {"l": "9.000p", "p": "19k"}, {"l": "10.000p", "p": "21k"}]}, {"id": "ig", "name": "IG VIEWS", "sub": "Ketuk paket untuk langsung order.", "color": "#ff6ad5", "show": true, "msg": "uyy ranz mau suntik {layanan} kuy\n{paket} {harga}\n*Qris", "note": "", "items": [{"l": "1.000views", "p": "1k"}, {"l": "2.000views", "p": "3k"}, {"l": "3.000views", "p": "6k"}, {"l": "5.000views", "p": "10k"}]}, {"id": "apk", "name": "BUY APK ONLY", "sub": "Ketuk paket untuk langsung order.", "color": "#7a6bff", "show": true, "msg": "uyy ranz mau {layanan} kuy\n{harga}\n*Qris", "note": "", "items": [{"l": "Paket APK", "p": "10.000K"}]}], "other": {"show": true, "name": "ALL SUNTIK", "text": "Mau suntik sosmed lain? Cukup chat nomor ini.", "btn": "Chat nomor ini", "msg": "uyy ranz mau tanya suntik sosmed lain kuy"}, "order": {"show": true, "title": "Menu order", "hint": "2. Tap paket, langsung ke WhatsApp admin", "note": "Pesan otomatis terisi sesuai paket. Pembayaran lewat QRIS."}, "join": {"show": true, "title": "Join saluran", "head": "Saluran WhatsApp Suntik All Sosmed", "text": "Gabung saluran untuk ikut update terbaru dari kami.", "btn": "Join saluran WhatsApp", "url": "https://whatsapp.com/channel/0029Vb8SYam1iUxZub3IFA2L"}, "loader": {"show": true, "text": "SUNTIK ALL SOSMED", "ms": 2400, "msgs": ["Menyiapkan aurora", "Mengisi cairan kaca", "Memuat menu harga", "Siap disuntik"]}, "colors": {"a1": "#36f2c4", "a2": "#7a6bff", "a3": "#ff6ad5", "a4": "#3aa8ff"}, "footer": {"text": "Suntik All Sosmed", "sig": "RANZ"}, "pin": "c3792d5b23924bbe5c7fa1ae9439cca5c3b778fe5e4fed87dc76a37092326c82"}</script>
+<script id="main-js">
+(function () {
+  'use strict';
+  var HEAD = '<title>Suntik All Sosmed</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Rubik+Spray+Paint&family=Permanent+Marker&display=swap" rel="stylesheet">\n';
+  var app = document.getElementById('app');
+  var cfg = JSON.parse(document.getElementById('cfg').textContent);
+  var cur = cfg, draft = null, dirty = false, previewing = false, unlocked = false, saving = false;
+  var openSecs = { umum: true };
+  var orderIdx = 0, osv = [];
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function ss(k, v) {
+    try {
+      if (v === undefined) return sessionStorage.getItem(k);
+      if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function safeUrl(u) { return /^https:\/\//i.test(String(u || '')) ? String(u) : '#'; }
+  function safeColor(c, d) { return /^#[0-9a-f]{6}$/i.test(String(c || '')) ? c : d; }
+  function waNum(c) {
+    var d = String(c.admin.number || '').replace(/\D/g, '');
+    if (d.indexOf('0') === 0) d = '62' + d.slice(1);
+    else if (d.indexOf('8') === 0) d = '62' + d;
+    return d;
+  }
+  function fill(t, s, it) {
+    return String(t || '')
+      .replace(/\{layanan\}/g, function () { return s.name; })
+      .replace(/\{paket\}/g, function () { return it ? it.l : ''; })
+      .replace(/\{harga\}/g, function () { return it ? it.p : ''; });
+  }
+  function waLink(c, s, it) { return 'https://wa.me/' + waNum(c) + '?text=' + encodeURIComponent(fill(s.msg, s, it)); }
+  function otherLink(c) { return 'https://wa.me/' + waNum(c) + '?text=' + encodeURIComponent(c.other.msg || ''); }
+
+  /* ---------- toast ---------- */
+  var toastEl = document.createElement('div');
+  toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastEl);
+  var toastTimer;
+  function toast(t) {
+    toastEl.textContent = t; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function copyText(text, label) {
+    function ok() { toast(label + ' disalin'); }
+    function fb() {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { toast('Salin manual ya'); }
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+  function go(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* ---------- website ---------- */
+  function rowsHtml(c, s) {
+    return s.items.map(function (it) {
+      return '<a class="row" href="' + esc(waLink(c, s, it)) + '" target="_blank" rel="noopener"><span class="q">' + esc(it.l) + '</span><span class="pr">' + esc(it.p) + '</span><span class="go">Pesan</span></a>';
+    }).join('');
+  }
+  function pkgsHtml(c, s) {
+    return s.items.map(function (it) {
+      return '<a class="pkg" href="' + esc(waLink(c, s, it)) + '" target="_blank" rel="noopener"><span><b>' + esc(it.l) + '</b><em>' + esc(it.p) + '</em></span></a>';
+    }).join('');
+  }
+  function segHtml() {
+    return osv.map(function (s, i) {
+      return '<button type="button" data-seg="' + i + '" aria-pressed="' + (i === orderIdx ? 'true' : 'false') + '">' + esc(s.name) + '</button>';
+    }).join('');
+  }
+  function siteHtml(c) {
+    var svcs = c.services.filter(function (s) { return s.show !== false; });
+    osv = svcs.filter(function (s) { return s.items && s.items.length; });
+    if (orderIdx >= osv.length) orderIdx = 0;
+    var showOrder = c.order.show && osv.length > 0;
+    var joinUrl = safeUrl(c.join.url);
+    var h = '<div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="curtain"></div></div><div class="page">';
+    h += '<header class="top"><div class="bar glass"><div class="brand"><div class="mark" aria-hidden="true"></div><div><b>' + esc(c.brand.n1) + '</b><small>' + esc(c.brand.n2) + '</small></div></div><nav aria-label="Menu utama"><button class="navbtn" type="button" data-go="harga">Harga</button>' +
+      (showOrder ? '<button class="navbtn" type="button" data-go="order">Order</button>' : '') +
+      (c.join.show ? '<button class="navbtn" type="button" data-go="join">Join</button>' : '') + '</nav></div></header><main>';
+    h += '<section class="hero glass" id="beranda"><div class="eyebrow">' + esc(c.hero.eyebrow) + '</div>';
+    if (c.hero.graf) {
+      h += '<div class="graf-wrap" role="img" aria-label="' + esc(c.hero.graf) + '"><div class="graf" data-t="' + esc(c.hero.graf) + '" aria-hidden="true"><span class="t">' + esc(c.hero.graf) + '</span>' +
+        '<i class="drip" style="left: 8%; height: 0.3em; background: var(--a3)"></i><i class="drip" style="left: 34%; height: 0.42em; background: var(--a2)"></i>' +
+        '<i class="drip" style="left: 62%; height: 0.24em; background: var(--a4)"></i><i class="drip" style="left: 86%; height: 0.36em; background: var(--a1)"></i></div></div>';
+    }
+    h += '<h1>' + esc(c.hero.t1) + ' <span>' + esc(c.hero.t2) + '</span></h1><p class="lead">' + esc(c.hero.lead) + '</p><div class="cta-row">' +
+      '<button class="btn primary" type="button" data-go="' + (showOrder ? 'order' : 'harga') + '">' + esc(c.hero.btnOrder) + '</button>' +
+      (c.join.show ? '<a class="btn ghost" href="' + esc(joinUrl) + '" target="_blank" rel="noopener">' + esc(c.hero.btnJoin) + '</a>' : '') + '</div>';
+    if (c.hero.chips && c.hero.chips.length) {
+      h += '<div class="chips">' + c.hero.chips.map(function (ch) { return '<span class="chip">' + esc(ch.a) + '<i>' + esc(ch.b) + '</i></span>'; }).join('') + '</div>';
+    }
+    h += '</section><section id="harga"><h2 class="sh">' + esc(c.menuTitle) + '</h2><div class="menu">';
+    svcs.forEach(function (s) {
+      h += '<article class="card glass"><header><span class="dot" style="color: ' + safeColor(s.color, '#3aa8ff') + '"></span><h3>' + esc(s.name) + '</h3></header>' +
+        (s.sub ? '<p class="sub">' + esc(s.sub) + '</p>' : '') + '<div class="rows">' + rowsHtml(c, s) + '</div>' + (s.note ? '<p class="more">' + esc(s.note) + '</p>' : '') + '</article>';
+    });
+    if (c.other.show) {
+      h += '<article class="card glass wide"><header><span class="dot" style="color: var(--a4)"></span><h3>' + esc(c.other.name) + '</h3></header><div class="other"><p>' + esc(c.other.text) + '</p><div class="numtag">' + esc(c.admin.number) + '</div>' +
+        '<a class="btn primary block" href="' + esc(otherLink(c)) + '" target="_blank" rel="noopener">' + esc(c.other.btn) + '</a><button class="copy" type="button" data-act="copy">Salin nomor</button></div></article>';
+    }
+    h += '</div></section>';
+    if (showOrder) {
+      h += '<section id="order"><h2 class="sh">' + esc(c.order.title) + '</h2><div class="order glass"><p class="label">1. Pilih layanan</p><div class="seg" id="seg" role="group" aria-label="Layanan">' + segHtml() + '</div>' +
+        '<p class="label">' + esc(c.order.hint) + '</p><div class="pkgs" id="pkgs">' + pkgsHtml(c, osv[orderIdx]) + '</div>' + (c.order.note ? '<p class="note">' + esc(c.order.note) + '</p>' : '') + '</div></section>';
+    }
+    if (c.join.show) {
+      h += '<section id="join"><h2 class="sh">' + esc(c.join.title) + '</h2><div class="join glass"><h3>' + esc(c.join.head) + '</h3><p>' + esc(c.join.text) + '</p>' +
+        '<a class="btn primary" style="justify-self: start" href="' + esc(joinUrl) + '" target="_blank" rel="noopener">' + esc(c.join.btn) + '</a></div></section>';
+    }
+    h += '</main><footer><div>' + esc(c.footer.text) + (c.footer.sig ? ' &middot; by <span class="sig">' + esc(c.footer.sig) + '</span>' : '') + '</div><button class="admlink" type="button" data-act="admin">Admin</button></footer></div>';
+    return h;
+  }
+  function mount(c) {
+    var r = document.documentElement.style;
+    r.setProperty('--a1', safeColor(c.colors.a1, '#36f2c4'));
+    r.setProperty('--a2', safeColor(c.colors.a2, '#7a6bff'));
+    r.setProperty('--a3', safeColor(c.colors.a3, '#ff6ad5'));
+    r.setProperty('--a4', safeColor(c.colors.a4, '#3aa8ff'));
+    cur = c;
+    app.innerHTML = siteHtml(c);
+  }
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-go],[data-seg],[data-act]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-go')) { go(t.getAttribute('data-go')); return; }
+    if (t.hasAttribute('data-seg')) {
+      orderIdx = Number(t.getAttribute('data-seg'));
+      var seg = document.getElementById('seg'), pk = document.getElementById('pkgs');
+      if (seg) seg.innerHTML = segHtml();
+      if (pk && osv[orderIdx]) pk.innerHTML = pkgsHtml(cur, osv[orderIdx]);
+      return;
+    }
+    var a = t.getAttribute('data-act');
+    if (a === 'copy') copyText(String(cur.admin.number), 'Nomor');
+    if (a === 'admin') openAdmin();
+  });
+
+  /* ---------- loader ---------- */
+  function runLoader(c) {
+    if (!c.loader.show) return;
+    var el = document.createElement('div');
+    el.className = 'loader'; el.setAttribute('role', 'status'); el.setAttribute('aria-label', 'Memuat');
+    var wave = 'M0 11 Q 25 0 50 11 T 100 11 T 150 11 T 200 11 V22 H0 Z';
+    el.innerHTML = '<div class="lbox"><div class="orbwrap"><div class="ring"></div><div class="orb"><div class="fillwrap">' +
+      '<svg class="wave w2" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="' + wave + '" style="fill: var(--a1)"/></svg>' +
+      '<svg class="wave" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="' + wave + '" style="fill: var(--a4)"/></svg>' +
+      '<div class="fillbody"></div></div><div class="gloss"></div><div class="pct"><span><span class="lp">0</span><small>%</small></span></div></div></div>' +
+      '<div class="lbrand">' + esc(c.loader.text) + '</div><div class="lmsg"></div></div>';
+    document.body.appendChild(el);
+    var pct = el.querySelector('.lp'), msg = el.querySelector('.lmsg');
+    var msgs = (c.loader.msgs && c.loader.msgs.length) ? c.loader.msgs : [''];
+    var dur = reduce ? 700 : Math.min(8000, Math.max(500, Number(c.loader.ms) || 2400));
+    var start = performance.now(), fin = false;
+    function finish() {
+      if (fin) return; fin = true;
+      el.classList.add('done');
+      setTimeout(function () { el.remove(); }, 800);
+    }
+    function tick(now) {
+      var t = Math.min(1, (now - start) / dur), p = Math.round((1 - Math.pow(1 - t, 3)) * 100);
+      el.style.setProperty('--p', p); pct.textContent = p;
+      msg.textContent = msgs[Math.min(msgs.length - 1, Math.floor(t * msgs.length))];
+      if (t < 1) requestAnimationFrame(tick); else setTimeout(finish, 350);
+    }
+    requestAnimationFrame(tick);
+    setTimeout(finish, dur + 2500);
+  }
+
+  /* ---------- admin: pin ---------- */
+  var adm = document.createElement('div');
+  adm.className = 'adm'; adm.hidden = true;
+  document.body.appendChild(adm);
+  var pvbar = document.createElement('div');
+  pvbar.className = 'pvbar glass'; pvbar.hidden = true;
+  pvbar.innerHTML = '<span>Pratinjau, belum disimpan</span><button class="abtn" type="button" data-pv="back">Kembali ke admin</button><button class="abtn go" type="button" data-pv="save">Simpan &amp; publish</button>';
+  document.body.appendChild(pvbar);
+
+  var pinBuf = '', fails = 0, lockUntil = 0, verifying = false;
+  function sha(str) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function hashPin(p) { return sha('ranz|' + p); }
+  function showPin() {
+    pinBuf = '';
+    var keys = '';
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (k) { keys += '<button class="key" type="button" data-k="' + k + '">' + k + '</button>'; });
+    keys += '<button class="key t" type="button" data-k="x">Batal</button><button class="key" type="button" data-k="0">0</button><button class="key t" type="button" data-k="b">Hapus</button>';
+    adm.innerHTML = '<div class="pinwrap"><div class="pincard glass"><div class="lock" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>' +
+      '<h2>Masuk Admin</h2><p>Masukkan PIN 6 angka</p><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pinmsg" id="pinmsg" role="alert"></div><div class="keys">' + keys + '</div></div></div>';
+  }
+  function dotsUpdate() {
+    var d = adm.querySelectorAll('#dots i');
+    for (var i = 0; i < d.length; i++) d[i].className = i < pinBuf.length ? 'on' : '';
+  }
+  function pinMsg(t) { var m = document.getElementById('pinmsg'); if (m) m.textContent = t; }
+  function pinKey(k) {
+    if (!adm.querySelector('.pincard') || verifying) return;
+    if (k === 'x') { closeAdmin(true); return; }
+    if (Date.now() < lockUntil) { pinMsg('Terkunci sebentar. Coba lagi nanti.'); return; }
+    if (k === 'b') pinBuf = pinBuf.slice(0, -1);
+    else if (pinBuf.length < 6) pinBuf += k;
+    dotsUpdate(); pinMsg('');
+    if (pinBuf.length === 6) {
+      verifying = true;
+      var attempt = pinBuf;
+      hashPin(attempt).then(function (h) {
+        verifying = false;
+        if (h === cfg.pin) {
+          unlocked = true; fails = 0; ss('ranz-ok', '1');
+          if (!draft) draft = clone(cfg);
+          renderPanel(true);
+        } else {
+          fails++; pinBuf = '';
+          var d = document.getElementById('dots');
+          if (d) { d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); }
+          dotsUpdate();
+          if (fails >= 3) { lockUntil = Date.now() + 30000; fails = 0; pinMsg('3 kali salah. Tunggu 30 detik.'); }
+          else pinMsg('PIN salah');
+        }
+      }, function () { verifying = false; pinBuf = ''; dotsUpdate(); pinMsg('Browser ini tidak mendukung verifikasi PIN.'); });
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (adm.hidden || !adm.querySelector('.pincard')) return;
+    if (/^[0-9]$/.test(e.key)) pinKey(e.key);
+    else if (e.key === 'Backspace') pinKey('b');
+    else if (e.key === 'Escape') pinKey('x');
+  });
+
+  /* ---------- admin: panel ---------- */
+  function setPath(o, path, v) {
+    var p = path.split('.');
+    for (var i = 0; i < p.length - 1; i++) o = o[p[i]];
+    o[p[p.length - 1]] = v;
+  }
+  function F(label, path, val, extra) { return '<label class="f"><span>' + esc(label) + '</span><input type="text" data-p="' + path + '" value="' + esc(val) + '" ' + (extra || '') + '></label>'; }
+  function T(label, path, val, rows, extra) { return '<label class="f"><span>' + esc(label) + '</span><textarea rows="' + (rows || 3) + '" data-p="' + path + '" ' + (extra || '') + '>' + esc(val) + '</textarea></label>'; }
+  function S(label, path, val) { return '<label class="sw"><span>' + esc(label) + '</span><input type="checkbox" data-p="' + path + '"' + (val !== false ? ' checked' : '') + '></label>'; }
+  function C(label, path, val) { return '<label class="f"><span>' + esc(label) + '</span><input type="color" data-p="' + path + '" value="' + safeColor(val, '#3aa8ff') + '"></label>'; }
+  function SEC(id, title, body) { return '<details class="sec" data-s="' + id + '"' + (openSecs[id] ? ' open' : '') + '><summary>' + title + '</summary><div class="sbody">' + body + '</div></details>'; }
+
+  function panelHtml(d) {
+    var h = '<div class="adm-in"><div class="adm-top"><div class="adm-row"><div class="adm-title">PANEL ADMIN</div><span class="dstat' + (dirty ? ' dirty' : '') + '" id="dstat">' + (dirty ? 'Belum disimpan' : 'Tersimpan') + '</span></div>' +
+      '<div class="adm-row"><button class="abtn go" type="button" id="bsave" data-a="save">Simpan &amp; publish</button><button class="abtn" type="button" data-a="preview">Pratinjau</button><button class="abtn" type="button" data-a="close" id="bclose">Tutup</button></div></div>' +
+      '<p class="hint">Atur semua menu web utama di sini. Perubahan baru tampil untuk pengunjung setelah Simpan &amp; publish. Hanya pemilik atau editor halaman yang bisa menyimpan.</p>';
+
+    var umum = F('Nama brand baris 1 (header)', 'brand.n1', d.brand.n1) + F('Nama brand baris 2 (header)', 'brand.n2', d.brand.n2) +
+      F('Teks kecil di atas judul', 'hero.eyebrow', d.hero.eyebrow) + '<div class="cols">' + F('Judul baris 1', 'hero.t1', d.hero.t1) + F('Judul baris 2', 'hero.t2', d.hero.t2) + '</div>' +
+      T('Kalimat pembuka', 'hero.lead', d.hero.lead, 3) + F('Tulisan graffiti (kosongkan untuk menyembunyikan)', 'hero.graf', d.hero.graf) +
+      '<div class="cols">' + F('Tombol order', 'hero.btnOrder', d.hero.btnOrder) + F('Tombol join', 'hero.btnJoin', d.hero.btnJoin) + '</div>' +
+      F('Judul bagian menu harga', 'menuTitle', d.menuTitle) + '<p class="hint" style="margin-bottom:8px">Chip di bawah tombol</p>';
+    d.hero.chips.forEach(function (ch, i) {
+      umum += '<div class="chiprow"><input type="text" data-p="hero.chips.' + i + '.a" value="' + esc(ch.a) + '" placeholder="Teks"><input type="text" data-p="hero.chips.' + i + '.b" value="' + esc(ch.b) + '" placeholder="Sorotan"><button class="ic del" type="button" data-a="chip-del:' + i + '" aria-label="Hapus chip">&#10005;</button></div>';
+    });
+    umum += '<button class="mini" type="button" data-a="chip-add">+ Tambah chip</button><div style="height:16px"></div><div class="cols">' + F('Teks footer', 'footer.text', d.footer.text) + F('Tanda tangan graffiti footer', 'footer.sig', d.footer.sig) + '</div>';
+    h += SEC('umum', 'Umum &amp; tampilan awal', umum);
+
+    var kontak = F('Nomor WhatsApp admin', 'admin.number', d.admin.number) + '<p class="hint">Tulis format 08xxx. Otomatis dipakai sebagai 62xxx di link WhatsApp.</p>' +
+      S('Tampilkan kartu chat admin', 'other.show', d.other.show) + F('Judul kartu', 'other.name', d.other.name) + T('Teks kartu', 'other.text', d.other.text, 2) + F('Tulisan tombol', 'other.btn', d.other.btn) + T('Pesan otomatis ke admin', 'other.msg', d.other.msg, 2);
+    h += SEC('kontak', 'Nomor &amp; chat admin', kontak);
+
+    var lay = '<p class="hint">Di pesan otomatis, {layanan} diganti nama layanan, {paket} nama paket, dan {harga} harga paket.</p>';
+    d.services.forEach(function (s, i) {
+      lay += '<div class="svc"><div class="svc-h"><span class="dot" style="color:' + safeColor(s.color, '#3aa8ff') + '"></span><b>' + esc(s.name) + '</b><div class="mv"><button class="ic" type="button" data-a="svc-up:' + i + '" aria-label="Naik">&#8593;</button><button class="ic" type="button" data-a="svc-dn:' + i + '" aria-label="Turun">&#8595;</button><button class="ic del" type="button" data-a="svc-del:' + i + '" aria-label="Hapus layanan">&#10005;</button></div></div>' +
+        S('Tampilkan di web', 'services.' + i + '.show', s.show) + F('Nama layanan', 'services.' + i + '.name', s.name) + F('Keterangan kecil', 'services.' + i + '.sub', s.sub) +
+        '<div class="cols">' + C('Warna titik', 'services.' + i + '.color', s.color) + '<div></div></div>' + F('Catatan di bawah list', 'services.' + i + '.note', s.note) + T('Pesan otomatis ke admin', 'services.' + i + '.msg', s.msg, 3) +
+        '<p class="hint" style="margin-bottom:8px">Paket &amp; harga</p>';
+      s.items.forEach(function (it, j) {
+        var b = 'services.' + i + '.items.' + j;
+        lay += '<div class="it"><input type="text" data-p="' + b + '.l" value="' + esc(it.l) + '" placeholder="Paket"><input type="text" data-p="' + b + '.p" value="' + esc(it.p) + '" placeholder="Harga"><button class="ic" type="button" data-a="it-up:' + i + ':' + j + '" aria-label="Naik">&#8593;</button><button class="ic" type="button" data-a="it-dn:' + i + ':' + j + '" aria-label="Turun">&#8595;</button><button class="ic del" type="button" data-a="it-del:' + i + ':' + j + '" aria-label="Hapus paket">&#10005;</button></div>';
+      });
+      lay += '<button class="mini" type="button" data-a="it-add:' + i + '">+ Tambah paket</button></div>';
+    });
+    lay += '<button class="mini" type="button" data-a="svc-add">+ Tambah layanan</button>';
+    h += SEC('layanan', 'Layanan &amp; harga', lay);
+
+    h += SEC('order', 'Menu order', S('Tampilkan menu order', 'order.show', d.order.show) + F('Judul bagian', 'order.title', d.order.title) + F('Petunjuk pilih paket', 'order.hint', d.order.hint) + T('Catatan di bawah paket', 'order.note', d.order.note, 2));
+    h += SEC('join', 'Join saluran', S('Tampilkan bagian join saluran', 'join.show', d.join.show) + F('Judul bagian', 'join.title', d.join.title) + F('Judul kartu', 'join.head', d.join.head) + T('Teks', 'join.text', d.join.text, 2) + F('Tulisan tombol', 'join.btn', d.join.btn) + F('Link saluran (https://)', 'join.url', d.join.url));
+    h += SEC('loader', 'Loading screen', S('Tampilkan loading screen', 'loader.show', d.loader.show) + F('Tulisan di loading', 'loader.text', d.loader.text) + F('Lama loading (milidetik)', 'loader.ms', d.loader.ms, 'data-t="n" inputmode="numeric"') + T('Pesan status (satu per baris)', 'loader.msgs', d.loader.msgs.join('\n'), 4, 'data-t="lines"'));
+    h += SEC('warna', 'Warna aurora', '<div class="colors">' + C('Mint', 'colors.a1', d.colors.a1) + C('Ungu', 'colors.a2', d.colors.a2) + C('Pink', 'colors.a3', d.colors.a3) + C('Biru', 'colors.a4', d.colors.a4) + '</div>');
+    h += SEC('pin', 'Keamanan PIN', '<p class="hint">PIN lama tetap berlaku sampai perubahan disimpan.</p><label class="f"><span>PIN baru (6 angka)</span><input type="text" inputmode="numeric" maxlength="6" id="np1" autocomplete="off"></label><label class="f"><span>Ulangi PIN baru</span><input type="text" inputmode="numeric" maxlength="6" id="np2" autocomplete="off"></label><button class="mini" type="button" data-a="pin-set">Pakai PIN baru</button>');
+    return h + '</div>';
+  }
+  function renderPanel(fresh) {
+    var top = fresh ? 0 : adm.scrollTop;
+    adm.innerHTML = panelHtml(draft);
+    adm.scrollTop = top;
+  }
+  function markDirty() {
+    dirty = true;
+    var s = document.getElementById('dstat');
+    if (s) { s.textContent = 'Belum disimpan'; s.className = 'dstat dirty'; }
+  }
+  adm.addEventListener('toggle', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'DETAILS' && t.getAttribute('data-s')) openSecs[t.getAttribute('data-s')] = t.open;
+  }, true);
+  adm.addEventListener('input', function (e) {
+    var t = e.target, p = t.getAttribute ? t.getAttribute('data-p') : null;
+    if (!p || !draft) return;
+    var v;
+    if (t.type === 'checkbox') v = t.checked;
+    else if (t.getAttribute('data-t') === 'n') v = Number(t.value) || 0;
+    else if (t.getAttribute('data-t') === 'lines') v = t.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    else v = t.value;
+    setPath(draft, p, v);
+    markDirty();
+  });
+  function mv(arr, i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    var x = arr[i]; arr[i] = arr[j]; arr[j] = x;
+  }
+  function act(a) {
+    var p = a.split(':'), n = p[0], i = Number(p[1]), j = Number(p[2]), d = draft;
+    if (n === 'save') { save(); return; }
+    if (n === 'preview') { startPreview(); return; }
+    if (n === 'close') { tryClose(); return; }
+    if (n === 'pin-set') { setNewPin(); return; }
+    if (n === 'chip-add') d.hero.chips.push({ a: 'Teks ', b: 'sorotan' });
+    else if (n === 'chip-del') d.hero.chips.splice(i, 1);
+    else if (n === 'svc-add') {
+      d.services.push({ id: 's' + Date.now(), name: 'LAYANAN BARU', sub: 'Ketuk paket untuk langsung order.', color: '#3aa8ff', show: true, msg: 'uyy ranz mau suntik {layanan} kuy\n{paket} {harga}\n*Qris', note: '', items: [{ l: '1.000', p: '1k' }] });
+      openSecs.layanan = true;
+    }
+    else if (n === 'svc-del') d.services.splice(i, 1);
+    else if (n === 'svc-up') mv(d.services, i, -1);
+    else if (n === 'svc-dn') mv(d.services, i, 1);
+    else if (n === 'it-add') d.services[i].items.push({ l: '', p: '' });
+    else if (n === 'it-del') d.services[i].items.splice(j, 1);
+    else if (n === 'it-up') mv(d.services[i].items, j, -1);
+    else if (n === 'it-dn') mv(d.services[i].items, j, 1);
+    else return;
+    markDirty();
+    renderPanel(false);
+  }
+  var closeArmed = false, closeTimer;
+  function tryClose() {
+    var b = document.getElementById('bclose');
+    if (dirty && !closeArmed) {
+      closeArmed = true;
+      if (b) b.textContent = 'Yakin? Perubahan hilang';
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { closeArmed = false; var x = document.getElementById('bclose'); if (x) x.textContent = 'Tutup'; }, 3500);
+      return;
+    }
+    closeArmed = false;
+    closeAdmin(true);
+  }
+  function setNewPin() {
+    var a = (document.getElementById('np1') || {}).value || '', b = (document.getElementById('np2') || {}).value || '';
+    if (!/^\d{6}$/.test(a)) { toast('PIN harus 6 angka'); return; }
+    if (a !== b) { toast('Pengulangan PIN tidak sama'); return; }
+    hashPin(a).then(function (h) {
+      draft.pin = h; markDirty();
+      document.getElementById('np1').value = ''; document.getElementById('np2').value = '';
+      toast('PIN baru siap. Tekan Simpan & publish.');
+    }, function () { toast('Gagal membuat PIN'); });
+  }
+  adm.addEventListener('click', function (e) {
+    var k = e.target.closest ? e.target.closest('[data-k]') : null;
+    if (k) { pinKey(k.getAttribute('data-k')); return; }
+    var a = e.target.closest ? e.target.closest('[data-a]') : null;
+    if (a && draft) act(a.getAttribute('data-a'));
+  });
+
+  function lockScroll(on) { document.documentElement.style.overflow = on ? 'hidden' : ''; }
+  function openAdmin() {
+    adm.hidden = false; lockScroll(true);
+    try { if (location.hash !== '#admin') location.hash = 'admin'; } catch (e) {}
+    if (unlocked) { if (!draft) draft = clone(cfg); renderPanel(true); } else showPin();
+  }
+  function closeAdmin(lock) {
+    adm.hidden = true; lockScroll(false);
+    if (lock) { unlocked = false; ss('ranz-ok', null); draft = null; dirty = false; }
+    adm.innerHTML = '';
+    try { if (location.hash === '#admin') location.hash = ''; } catch (e) {}
+  }
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#admin' && adm.hidden && !previewing) openAdmin();
+    else if (location.hash !== '#admin' && !adm.hidden) closeAdmin(true);
+  });
+
+  function startPreview() {
+    previewing = true; adm.hidden = true; lockScroll(false);
+    mount(draft); pvbar.hidden = false;
+    window.scrollTo(0, 0);
+  }
+  pvbar.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-pv]') : null;
+    if (!t) return;
+    if (t.getAttribute('data-pv') === 'back') {
+      previewing = false; pvbar.hidden = true; mount(cfg);
+      adm.hidden = false; lockScroll(true); renderPanel(false);
+    } else save();
+  });
+
+  /* ---------- save ---------- */
+  function validate(d) {
+    if (waNum(d).length < 10) return 'Nomor admin tidak valid';
+    if (d.join.show && !/^https:\/\//i.test(d.join.url)) return 'Link saluran harus diawali https://';
+    if (!d.services.length) return 'Minimal ada 1 layanan';
+    for (var i = 0; i < d.services.length; i++) {
+      var s = d.services[i];
+      if (!String(s.name).trim()) return 'Ada layanan tanpa nama';
+      for (var j = 0; j < s.items.length; j++) if (!String(s.items[j].l).trim() || !String(s.items[j].p).trim()) return 'Ada paket yang belum lengkap di ' + s.name;
+    }
+    return '';
+  }
+  function resetCss() {
+    var list = document.head ? document.head.querySelectorAll('style') : [];
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i].textContent;
+      if (t.indexOf('safe-area-inset-top') > -1 && t.indexOf('[hidden]') > -1) return t;
+    }
+    return ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  }
+  function buildDoc(c) {
+    var CS = '</' + 'script>', ST = '</' + 'style>';
+    var json = JSON.stringify(c).replace(/</g, '\\u003c');
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + resetCss() + ST + '</head><body>' +
+      HEAD + '<style id="main-css">' + document.getElementById('main-css').textContent + ST + '\n<div id="app"></div>\n<script type="application/json" id="cfg">' + json + CS + '\n<script id="main-js">' + document.getElementById('main-js').textContent + CS + '</body></html>';
+  }
+  function busy(on) {
+    var b = document.getElementById('bsave');
+    if (b) { b.disabled = on; b.textContent = on ? 'Menyimpan...' : 'Simpan & publish'; }
+  }
+  async function save() {
+    if (saving || !draft) return;
+    var bad = validate(draft);
+    if (bad) { toast(bad); return; }
+    var artifact = null;
+    try { artifact = window.claude && window.claude.use ? await window.claude.use('artifact') : null; } catch (e) {}
+    if (!artifact) { toast('Menyimpan tidak tersedia di tampilan ini. Buka dari akun pemilik.'); return; }
+    saving = true; busy(true);
+    ss('ranz-flash', 'Tersimpan. Web sudah diperbarui.'); ss('ranz-noload', '1'); ss('ranz-admin', '1'); ss('ranz-ok', '1');
+    try {
+      await artifact.publish(buildDoc(draft));
+    } catch (err) {
+      ss('ranz-flash', null); ss('ranz-noload', null); ss('ranz-admin', null);
+      saving = false; busy(false);
+      var code = err && err.code;
+      if (code === 'not_writer' || code === 'not_granted' || code === 'not_declared' || code === 'consent_required' || code === 'capability_disabled') toast('Akun ini tidak punya izin menyimpan. Buka dari akun pemilik atau editor.');
+      else if (code === 'conflict') toast('Ada versi yang lebih baru. Halaman dimuat ulang, ulangi perubahanmu.');
+      else if (code === 'rate_limited') toast('Terlalu sering menyimpan. Tunggu sebentar.');
+      else toast('Gagal menyimpan. Coba lagi.');
+    }
+  }
+
+  /* ---------- boot ---------- */
+  mount(cfg);
+  var skipLoad = ss('ranz-noload'); ss('ranz-noload', null);
+  if (!skipLoad) runLoader(cfg);
+  var flash = ss('ranz-flash');
+  if (flash) { ss('ranz-flash', null); setTimeout(function () { toast(flash); }, 700); }
+  unlocked = ss('ranz-ok') === '1';
+  var wantAdmin = ss('ranz-admin') === '1';
+  ss('ranz-admin', null);
+  if (wantAdmin || location.hash === '#admin') openAdmin();
+})();
+</script>
+
+</body></html>
